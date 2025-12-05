@@ -1,0 +1,79 @@
+﻿@model zent.Models.FinanceCls
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Dashboard - Welcome!";
+    decimal totalBalance = Model.AccountBalanceList?.Sum(a => a.CurBalance) ?? 0;
+}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center text-info">✨ Welcome to zent! Your Financial Hub</h2>
+    <hr />
+    <div class="row mb-5 text-center">
+        <div class="col-md-3 col-6 mb-3">
+            <a asp-controller="AddTrans" asp-action="Trans_Pageload" class="btn btn-primary btn-lg w-100 shadow-sm py-3">
+                <i class="fas fa-plus-circle"></i> Record Transaction
+            </a>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <a asp-controller="ViewTrans" asp-action="ViewT_Pageload" class="btn btn-secondary btn-lg w-100 shadow-sm py-3">
+                <i class="fas fa-history"></i> View History
+            </a>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <a asp-controller="AddAccount" asp-action="Acc_Pageload" class="btn btn-success btn-lg w-100 shadow-sm py-3">
+                <i class="fas fa-wallet"></i> Manage Accounts
+            </a>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <a asp-controller="Login" asp-action="Logout" class="btn btn-danger btn-lg w-100 shadow-sm py-3">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+    <h2 class="card-title text-center text-info">💰 Current Account Balances</h2>
+    <hr />
+
+    @* Total Balance Card *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Total Portfolio Balance</h5>
+                    <h1 class="card-text">@totalBalance.ToString("C2")</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Individual Account Balances Table *@
+    <h3>Individual Accounts</h3>
+    @if (Model.AccountBalanceList == null || !Model.AccountBalanceList.Any())
+    {
+        <div class="alert alert-warning text-center">
+            No accounts found. Please <a asp-controller="AddAccount" asp-action="Acc_Pageload">create an account</a> to see balances.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr class="table-dark">
+                        <th>Account Name</th>
+                        <th class="text-end">Current Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var account in Model.AccountBalanceList)
+                    {
+                        <tr>
+                            <td>@account.AccType</td>
+                            <td class="text-end fw-bold">@account.CurBalance.ToString("C2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

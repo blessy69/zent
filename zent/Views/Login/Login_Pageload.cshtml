@@ -1,0 +1,226 @@
+﻿@model zent.Models.FinanceCls
+<style>
+
+    /* Global and Reset */
+        * {
+                box-sizing: border-box;
+
+    }
+
+        body {
+                background-color: #f0f4f2; /* Light, greenish-off-white background */
+
+    }
+
+
+    /* Color Palette */
+        :root {
+                --primary-green: #4f7942; /* Deeper green for main gradient */
+                --secondary-green: #6a9657; /* Lighter green for accents */
+                --text-dark: #2d422a; /* Darker green for text */
+                --text-light: #f0f4f2; /* Off-white for light text */
+                --input-bg: #ffffff; /* Pure white for input backgrounds */
+                --border-color: #e0e5de; /* Subtle border color */
+
+    }
+
+        .form-container {
+
+        /* Reduced max-width for a typical login form */
+                max-width: 400px;
+                margin: 100px auto; /* Centered with vertical space */
+                padding: 0;
+                background: linear-gradient(135deg, var(--primary-green) 0%, #6a9657 100%);
+                border-radius: 20px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                overflow: hidden;
+                animation: fadeInDown 0.8s ease-out;
+
+    }
+
+        .form-horizondal {
+                background: var(--input-bg);
+                padding: 35px;
+                border-radius: 0 0 20px 20px;
+                box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.03);
+
+    }
+
+        .form-group {
+                margin-bottom: 25px;
+                position: relative;
+
+    }
+
+        .control-label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: 700;
+                color: var(--text-dark);
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+
+    }
+
+        .form-control {
+                width: 100%;
+                padding: 14px 18px;
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                font-size: 16px;
+                transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                background-color: var(--input-bg);
+                color: var(--text-dark);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) inset;
+
+    }
+
+            .form-control:focus {
+                    outline: none;
+                    border-color: var(--primary-green);
+                    box-shadow: 0 0 0 4px rgba(79, 121, 66, 0.2);
+
+    }
+
+            .form-control:hover {
+                    border-color: #c2ccc0;
+
+    }
+
+
+    /* STYLED .btn-danger TO BE GREEN */
+        .btn-danger {
+                background: linear-gradient(135deg, var(--secondary-green) 0%, var(--primary-green) 100%);
+                color: white;
+                border: none;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-size: 18px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                width: 100%;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                box-shadow: 0 8px 20px rgba(79, 121, 66, 0.3); /* Green shadow */
+
+    }
+
+                .btn-danger:hover {
+                        transform: translateY(-4px);
+                        box-shadow: 0 12px 25px rgba(79, 121, 66, 0.5);
+                        background: linear-gradient(135deg, var(--primary-green) 0%, #4a6b3d 100%);
+
+        }
+
+                .btn-danger:active {
+                        transform: translateY(-1px);
+                        box-shadow: 0 5px 15px rgba(79, 121, 66, 0.2);
+
+        }
+
+
+    /* END BUTTON STYLING */
+        .header {
+                text-align: center;
+                color: var(--text-light);
+                padding: 25px 0;
+                margin-bottom: 0;
+                border-radius: 20px 20px 0 0;
+
+    }
+
+                .header h2 {
+                        font-size: 28px;
+                        font-weight: 800;
+                        margin: 0;
+                        text-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+
+        }
+
+
+    /* Animation */
+        @@keyframes fadeInDown {
+                from
+
+    {
+                    opacity: 0;
+                    transform: translateY(-30px);
+
+    }
+
+            to {
+                    opacity: 1;
+                    transform: translateY(0);
+
+    }
+
+
+    }
+
+
+    /* Responsive design */
+        @@media (max-width: 500px) {
+                .form-container
+
+    {
+                    margin: 40px 20px;
+                    border-radius: 15px;
+
+    }
+
+            .form-horizondal {
+                    padding: 25px;
+                    border-radius: 0 0 15px 15px;
+
+    }
+
+            .header h2 {
+                    font-size: 24px;
+
+    }
+
+            .btn-danger {
+                    font-size: 16px;
+                    padding: 12px 20px;
+
+    }
+
+
+    }
+</style>
+
+<div class="form-container">
+    <div class="header">
+        <h2>Welcome Back!</h2>
+    </div>
+
+    <form asp-action="Login_click" class="form-horizondal">
+        <div class="form-group">
+            <label class="control-label">Username:</label>
+            <input asp-for="username" id="txt1" class="form-control" placeholder="Enter your username" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Password:</label>
+            <input asp-for="Passw" id="txt2" class="form-control" type="password" placeholder="Enter your password" />
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Login" class="btn btn-danger" />
+        </div>
+    </form>
+</div>
+
+@{
+    if (TempData["msg"] != null)
+    {
+        <script>
+            alert('@TempData["msg"]');
+            document.getElementById("txt1").value = "";
+            document.getElementById("txt2").value = "";
+        </script>
+    }
+}

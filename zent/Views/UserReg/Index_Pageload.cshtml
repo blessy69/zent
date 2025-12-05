@@ -1,0 +1,365 @@
+﻿@model zent.Models.FinanceCls
+<style>
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        background-color: #f0f4f2; 
+    }
+    :root {
+                --primary-green: #4f7942; 
+                --secondary-green: #6a9657; 
+                --text-dark: #2d422a; 
+                --text-light: #f0f4f2; 
+                --input-bg: #ffffff; 
+                --border-color: #e0e5de; 
+
+    }
+    .form-container {
+                max-width: 600px;
+                margin: 40px auto;
+                padding: 0;
+                background: linear-gradient(135deg, var(--primary-green) 0%, #6a9657 100%); 
+                border-radius: 20px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.1); 
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                overflow: hidden;
+
+    }
+    .form-horizondal {
+                background: var(--input-bg); 
+                padding: 40px;
+                border-radius: 0 0 20px 20px;
+                box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.03); 
+    }
+    .form-group {
+                margin-bottom: 28px;
+                position: relative;
+    }
+    .control-label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: 700;
+                color: var(--text-dark); 
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+    }
+    .form-control {
+                width: 100%;
+                padding: 14px 18px;
+                border: 1px solid var(--border-color); 
+                border-radius: 10px;
+                font-size: 16px;
+                transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                background-color: var(--input-bg);
+                color: var(--text-dark); 
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) inset; 
+    }
+    .form-control::placeholder {
+                    color: #aeb8a9; 
+                    font-style: italic;
+    }
+    .form-control:focus {
+                    outline: none;
+                    border-color: var(--primary-green); 
+                    background-color: white;
+                    box-shadow: 0 0 0 4px rgba(79, 121, 66, 0.2); 
+                    transform: none;
+    }
+    .form-control:hover {
+                    border-color: #c2ccc0; 
+    }
+    .btn-success {
+                background: linear-gradient(135deg, var(--secondary-green) 0%, var(--primary-green) 100%); 
+                color: var(--text-light); 
+                border: none;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-size: 18px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                width: 100%;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                box-shadow: 0 8px 20px rgba(79, 121, 66, 0.3); 
+    }
+    .btn-success:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 12px 25px rgba(79, 121, 66, 0.5);
+                    background: linear-gradient(135deg, var(--primary-green) 0%, #4a6b3d 100%); 
+    }
+    .btn-success:active {
+                    transform: translateY(-1px);
+                    box-shadow: 0 5px 15px rgba(79, 121, 66, 0.2);
+    }
+    .header {
+                text-align: center;
+                color: var(--text-light); 
+                padding: 30px 0;
+                margin-bottom: 0;
+                border-radius: 20px 20px 0 0;
+    }
+    .header h2 {
+                    font-size: 32px;
+                    font-weight: 800;
+                    margin-bottom: 8px;
+                    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); 
+    }
+    .header p {
+                    font-size: 17px;
+                    opacity: 0.95;
+                    font-weight: 300;
+    }
+    .form-group:focus-within .control-label {
+                color: var(--primary-green); 
+    }
+    .radio-group {
+                display: flex;
+                gap: 30px;
+                margin-top: 10px;
+                align-items: center;
+    }
+    .radio-option {
+                display: flex;
+                align-items: center;
+                cursor: pointer;
+                padding: 5px 0;
+    }
+    .radio-option input[type="radio"] {
+                    display: none;
+    }
+    .radio-custom {
+                width: 22px;
+                height: 22px;
+                border: 2px solid var(--border-color); 
+                border-radius: 50%;
+                margin-right: 10px;
+                position: relative;
+                transition: all 0.3s ease;
+                background: var(--input-bg);
+    }
+    .radio-option input[type="radio"]:checked + .radio-custom {
+                border-color: var(--primary-green);
+                background: var(--primary-green); 
+                box-shadow: 0 0 0 3px rgba(79, 121, 66, 0.3); 
+    }
+    .radio-option input[type="radio"]:checked + .radio-custom::after {
+                    content: '';
+                    width: 10px;
+                    height: 10px;
+                    background: white;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+    }
+    .radio-option:hover .radio-custom {
+                border-color: var(--primary-green);
+                transform: scale(1.05);
+    }
+    .radio-label {
+                font-size: 16px;
+                color: var(--text-dark); 
+                font-weight: 500;
+                text-transform: none;
+                letter-spacing: normal;
+                transition: color 0.3s ease;
+    }
+    .radio-option:hover .radio-label {
+                    color: var(--primary-green);
+    }
+    .password-container {
+                position: relative;
+    }
+    .password-toggle {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--primary-green); 
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                transition: color 0.3s ease;
+    }
+    .password-toggle:hover {
+                    color: var(--secondary-green); 
+    }
+        .form-container {
+                animation: fadeInDown 0.8s ease-out;
+    }
+    
+    @@keyframes fadeInDown 
+    
+    {
+            from{
+                    opacity: 0;
+                    transform: translateY(-30px);
+    }
+            to {
+                    opacity: 1;
+                    transform: translateY(0);
+
+    }
+
+
+    }
+        @@media (max-width: 768px) {
+                .form-container
+
+    {
+                    margin: 20px;
+                    border-radius: 15px;
+
+    }
+
+            .form-horizondal {
+                    padding: 30px;
+                    border-radius: 0 0 15px 15px;
+
+    }
+
+            .header {
+                    padding: 25px 0;
+
+    }
+
+            .radio-group {
+                    flex-direction: column;
+                    gap: 10px;
+
+    }
+
+            .header h2 {
+                    font-size: 26px;
+
+    }
+
+            .btn-success {
+                    font-size: 16px;
+                    padding: 12px 20px;
+
+    }
+
+
+    }
+</style>
+
+<div class="form-container">
+    <div class="header">
+        <h2>User Registration</h2>
+        <p>Please fill in your details below</p>
+    </div>
+
+    <form asp-action="Index_click" class="form-horizondal">
+        <div class="form-group">
+            <label class="control-label">Full Name:</label>
+            <input asp-for="UName" class="form-control" id="t1" placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Username:</label>
+            <input asp-for="username" class="form-control" id="t6" placeholder="Choose a username" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Password:</label>
+            <div class="password-container">
+                <input asp-for="Passw" class="form-control" id="t7" placeholder="Enter your password" type="password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('t7')">Show</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Age:</label>
+            <input asp-for="age" class="form-control" id="t2" placeholder="Enter your age" type="number" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Phone:</label>
+            <input asp-for="phone" class="form-control" id="t3" placeholder="Enter your phone number" type="tel" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Email:</label>
+            <input asp-for="email" class="form-control" id="t4" placeholder="Enter your email address" type="email" />
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Gender:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input asp-for="gender" type="radio" value="Male" id="male" />
+                    <span class="radio-custom"></span>
+                    <span class="radio-label">Male</span>
+                </label>
+                <label class="radio-option">
+                    <input asp-for="gender" type="radio" value="Female" id="female" />
+                    <span class="radio-custom"></span>
+                    <span class="radio-label">Female</span>
+                </label>
+                <label class="radio-option">
+                    <input asp-for="gender" type="radio" value="Other" id="other" />
+                    <span class="radio-custom"></span>
+                    <span class="radio-label">Other</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Register" class="btn btn-success" />
+        </div>
+    </form>
+</div>
+
+<script>
+    function togglePassword(inputId) {
+        const passwordInput = document.getElementById(inputId);
+        const toggleButton = passwordInput.nextElementSibling;
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleButton.textContent = 'Hide';
+        } else {
+            passwordInput.type = 'password';
+            toggleButton.textContent = 'Show';
+        }
+    }
+    function validatePassword() {
+        const password = document.getElementById('t7').value;
+        const confirmPassword = document.getElementById('t8').value;
+
+        if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return false;
+        }
+        return true;
+    }
+</script>
+
+@{
+    if (TempData["msg"] != null)
+    {
+        <script>
+            alert('@TempData["msg"]');
+            // Clear all form fields
+            document.getElementById('t1').value = "";
+            document.getElementById('t2').value = "";
+            document.getElementById('t3').value = "";
+            document.getElementById('t4').value = "";
+            document.getElementById('t6').value = "";
+            document.getElementById('t7').value = "";
+            // Clear radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+        </script>
+    }
+}
